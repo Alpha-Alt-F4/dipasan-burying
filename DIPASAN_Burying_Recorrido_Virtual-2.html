@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIPASAN Burying — Recorrido Virtual</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0a2036; --bg2:#0c2740; --panel:rgba(111,199,232,0.04);
+  --panel-border:#1f4763; --line:#6fc7e8; --white:#eaf4fb;
+  --body:#b9d4e6; --amber:#f2b134; --green:#5ec98d; --red:#e2564f;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;line-height:1.6}
+h1,h2,h3,.eyebrow,.navnum{font-family:'Rajdhani',sans-serif}
+code,.mono,.factlabel,nav a .n{font-family:'Share Tech Mono',monospace}
+nav.topnav{position:sticky;top:0;z-index:50;background:rgba(10,32,54,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--panel-border);display:flex;align-items:center;gap:4px;padding:0 20px;overflow-x:auto;white-space:nowrap}
+nav.topnav a{color:var(--body);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:16px 12px;border-bottom:2px solid transparent;transition:.15s}
+nav.topnav a:hover,nav.topnav a.active{color:var(--amber);border-bottom-color:var(--amber)}
+header.hero{padding:70px 24px 50px;text-align:center;background:repeating-linear-gradient(0deg,rgba(111,199,232,.05) 0 1px,transparent 1px 26px),repeating-linear-gradient(90deg,rgba(111,199,232,.05) 0 1px,transparent 1px 26px);border-bottom:1px solid var(--panel-border)}
+.eyebrow{color:var(--line);letter-spacing:.35em;font-size:12px;text-transform:uppercase;font-weight:600}
+header.hero h1{font-size:clamp(32px,6vw,56px);font-weight:700;margin:10px 0 6px}
+header.hero p.tag{color:var(--body);max-width:560px;margin:0 auto 22px;font-size:15px}
+.pillrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.pill{border:1px solid var(--panel-border);color:var(--body);font-size:12px;padding:6px 14px;border-radius:999px;font-family:'Share Tech Mono',monospace}
+.cta{display:inline-block;margin-top:26px;padding:12px 26px;background:var(--amber);color:#0a2036;text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:2px;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:0 24px}
+section{padding:64px 0;border-bottom:1px solid var(--panel-border)}
+section:last-of-type{border-bottom:none}
+h2.sectiontitle{font-size:28px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:14px;margin-bottom:8px}
+h2.sectiontitle .navnum{color:var(--amber);font-size:16px;border:1px solid var(--amber);padding:2px 9px}
+p.lede{color:var(--body);max-width:680px;margin-bottom:34px;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--panel-border);border-radius:4px;padding:22px 24px;margin-bottom:16px}
+.card h3{margin:0 0 10px;font-size:18px;color:var(--white);font-weight:600}
+.card ul{margin:0;padding-left:20px;color:var(--body);font-size:14.5px}
+.card li{margin-bottom:6px}
+.quote{border-left:3px solid var(--line);padding:10px 16px;margin-top:14px;color:#9fc6dd;font-style:italic;font-size:13.5px;background:rgba(111,199,232,.05)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.linklist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.linklist a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--white);text-decoration:none;border:1px solid var(--panel-border);padding:14px 18px;border-radius:4px;transition:.15s;font-size:14.5px}
+.linklist a:hover{border-color:var(--line);background:rgba(111,199,232,.06)}
+.linklist a .arrow{color:var(--amber);font-family:'Share Tech Mono',monospace}
+.pending{color:#7a93a8;font-size:13px;font-style:italic}
+.tour{display:grid;grid-template-columns:250px 1fr;gap:0;border:1px solid var(--panel-border);border-radius:4px;overflow:hidden}
+.tour-nav{background:var(--bg2);border-right:1px solid var(--panel-border)}
+.tour-nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--body);padding:13px 16px;cursor:pointer;font-size:13.5px;border-bottom:1px solid var(--panel-border);font-family:'Inter',sans-serif}
+.tour-nav button .n{color:var(--line);font-family:'Share Tech Mono',monospace;font-size:12px;flex:none;width:20px}
+.tour-nav button:hover{background:rgba(111,199,232,.06);color:var(--white)}
+.tour-nav button.active{background:rgba(242,177,52,.1);color:var(--amber);border-left:3px solid var(--amber)}
+.tour-panel{padding:26px 28px}
+.tour-panel h3{margin:0 0 4px;font-size:20px}
+.factgrid{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:18px 0;font-size:13.5px}
+.factlabel{color:var(--amber);text-transform:uppercase;font-size:11px;letter-spacing:.05em;padding-top:2px}
+.factval{color:var(--body)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:26px}
+.flow .step{background:rgba(111,199,232,.06);border:1px solid var(--panel-border);border-radius:4px;padding:10px 14px;font-size:13px;color:var(--white)}
+.flow .arrow{color:var(--amber);font-size:16px}
+.flowtitle{font-size:14px;color:var(--line);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;font-family:'Rajdhani',sans-serif;font-weight:600}
+table.risk{width:100%;border-collapse:collapse;font-size:13.5px}
+table.risk th{background:var(--bg2);color:var(--line);text-transform:uppercase;font-size:11px;letter-spacing:.05em;text-align:left;padding:10px 12px;border:1px solid var(--panel-border)}
+table.risk td{padding:10px 12px;border:1px solid var(--panel-border);color:var(--body);vertical-align:top}
+table.risk tr:nth-child(even) td{background:rgba(111,199,232,.03)}
+footer{padding:40px 24px 60px;text-align:center;color:#7a93a8;font-size:12.5px}
+footer .warn{color:var(--amber);max-width:600px;margin:0 auto 10px}
+@media(max-width:760px){
+  .grid3{grid-template-columns:1fr}
+  .tour{grid-template-columns:1fr}
+  .tour-nav{border-right:none;border-bottom:1px solid var(--panel-border)}
+  .tour-panel{padding:22px 18px}
+  .factgrid{grid-template-columns:1fr;gap:3px 0}
+  .factval{margin-bottom:9px}
+  table.risk{font-size:12px;display:block;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <a href="#empresa">Empresa</a>
+  <a href="#recorrido">Recorrido</a>
+  <a href="#procesos">Procesos</a>
+  <a href="#ambiente">Ambiente</a>
+  <a href="#riesgos">Riesgos</a>
+  <a href="#circular">Economía circular</a>
+  <a href="#analisis">Análisis</a>
+  <a href="#conclusion">Conclusión</a>
+  <a href="#ubicacion">Ubicación</a>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Informe técnico de visita industrial</div>
+  <h1>DIPASAN&nbsp;BURYING</h1>
+  <p class="tag">Recorrido virtual por la planta de gestión, recuperación y destrucción controlada de residuos industriales — San Luis, Argentina.</p>
+  <div class="pillrow">
+    <span class="pill">EOI · Año 5</span>
+    <span class="pill">Universidad de La Punta</span>
+    <span class="pill">Escuela Pública Digital N°2 Estancia Grande</span>
+  </div>
+  <a href="#recorrido" class="cta">Empezar el recorrido →</a>
+</header>
+
+<main>
+
+<section id="empresa">
+  <h2 class="sectiontitle"><span class="navnum">01</span>La empresa</h2>
+  <p class="lede">Este informe reconstruye la visita guiada realizada a la planta de DIPASAN Burying, para que quienes no pudieron asistir puedan recorrer virtualmente cada sector, entendiendo los procesos, las máquinas, los riesgos y los controles ambientales observados durante la recorrida.</p>
+  <div class="card">
+    <h3>¿Qué es DIPASAN Burying?</h3>
+    <p style="color:var(--body);font-size:14.5px;">Empresa radicada en San Luis dedicada a la gestión y el tratamiento de residuos industriales. Trabaja principalmente con industrias alimenticias y de consumo masivo, recibiendo productos fuera de especificación para su destrucción controlada y la recuperación de los materiales que contienen.</p>
+    <div class="quote">"Las industrias nos contratan, nos mandan los materiales terminados que no van a salir a la venta, o porque cambiaron el logo, o porque es otra especificación, otro diseño."</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>Actividad principal</h3><ul>
+      <li>Destrucción controlada y certificada de productos fuera de especificación</li>
+      <li>Recuperación de aceite de productos como la mayonesa</li>
+      <li>Separación y recuperación de plástico mediante centrifugado con agua</li>
+      <li>Recuperación y comercialización de cartón y papel</li>
+      <li>Disposición de líquidos industriales en cisternas y piletas</li>
+      <li>Control ambiental permanente</li>
+    </ul></div>
+    <div class="card"><h3>Servicios que brinda</h3><ul>
+      <li>Destrucción certificada y protección de marca</li>
+      <li>Recuperación de aceites, plásticos, cartón y papel</li>
+      <li>Alquiler de piletas de evaporación</li>
+      <li>Limpieza de cisternas, bombas y canaletas industriales</li>
+    </ul></div>
+    <div class="card"><h3>Importancia</h3>
+      <p style="color:var(--body);font-size:14px;">Evita que productos fuera de especificación se filtren al mercado informal y recupera materiales con valor comercial, reinsertándolos en la economía circular regional.</p>
+      <div class="quote" style="margin-top:0;">"Tienen que asegurarse de que esto no lo corten ustedes y se lo lleven a la casa, se lo tienen que destruir."</div>
+    </div>
+  </div>
+</section>
+
+<section id="recorrido">
+  <h2 class="sectiontitle"><span class="navnum">02</span>Recorrido por la planta</h2>
+  <p class="lede">Los sectores en el orden en que fueron recorridos durante la visita. Tocá cada uno para ver el detalle.</p>
+  <div class="tour">
+    <div class="tour-nav" id="tourNav"></div>
+    <div class="tour-panel" id="tourPanel"></div>
+  </div>
+</section>
+
+<section id="procesos">
+  <h2 class="sectiontitle"><span class="navnum">03</span>Diagramas de proceso</h2>
+  <p class="lede">Cómo se mueve el residuo dentro de la planta, de la industria generadora a la venta o reutilización.</p>
+  <div class="flowtitle">Flujo general del residuo industrial</div><div class="flow" id="flow0"></div>
+  <div class="flowtitle">Recuperación de aceite (mayonesa)</div><div class="flow" id="flow1"></div>
+  <div class="flowtitle">Destrucción de productos fuera de especificación</div><div class="flow" id="flow2"></div>
+  <div class="flowtitle">Recuperación de plástico</div><div class="flow" id="flow3"></div>
+  <div class="flowtitle">Recuperación de cartón y papel</div><div class="flow" id="flow4"></div>
+</section>
+
+<section id="ambiente">
+  <h2 class="sectiontitle"><span class="navnum">04</span>Gestión ambiental</h2>
+  <div class="card"><ul>
+    <li><b>Freatímetros:</b> perforaciones de control de napa freática y lixiviados, monitoreadas periódicamente.</li>
+    <li><b>Estudio hidrogeológico:</b> investigación del predio para evaluar las condiciones del subsuelo.</li>
+    <li><b>Piletas:</b> disposición controlada de líquidos con seguimiento del secado.</li>
+    <li><b>Control de suelo:</b> reposición de tierra/arena en zonas con manchas de aceite o derrames.</li>
+    <li><b>Reforestación:</b> plantación de árboles sobre áreas secas como indicador de recuperación.</li>
+  </ul>
+  <div class="quote">"Cuando esto se seca acá empiezo a plantar árboles, quiere decir que no contamina nada."</div></div>
+</section>
+
+<section id="riesgos">
+  <h2 class="sectiontitle"><span class="navnum">05</span>Análisis de riesgos</h2>
+  <p class="lede">Elaborado a partir de lo observado y explicado durante la visita.</p>
+  <table class="risk">
+    <tr><th>Sector</th><th>Riesgo</th><th>Consecuencia</th><th>Control aplicado</th></tr>
+    <tr><td>Destrucción</td><td>Atrapamiento en trituradora</td><td>Lesiones graves</td><td>E.P.P.; señalización y extintor</td></tr>
+    <tr><td>Destilador</td><td>Quemaduras por caldera</td><td>Quemaduras / incendio</td><td>Calderas cerradas; personal capacitado</td></tr>
+    <tr><td>Piletas / cisternas</td><td>Derrames de líquidos</td><td>Contaminación de suelo</td><td>Piletas de contención y mantenimiento</td></tr>
+    <tr><td>Playa de camiones</td><td>Movimiento de vehículos</td><td>Accidentes internos</td><td>Circulación controlada</td></tr>
+    <tr><td>Almacenamiento</td><td>Residuos mezclados</td><td>Contaminación cruzada</td><td>Sectorización</td></tr>
+    <tr><td>Predio general</td><td>Filtración de lixiviados</td><td>Contaminación de agua</td><td>Freatímetros y estudio hidrogeológico</td></tr>
+  </table>
+</section>
+
+<section id="circular">
+  <h2 class="sectiontitle"><span class="navnum">06</span>Relaciones comerciales y economía circular</h2>
+  <div class="grid3">
+    <div class="card"><h3>Envían residuos</h3><p style="color:var(--body);font-size:14px;">Industrias de consumo masivo que contratan destrucción y recuperación.</p></div>
+    <div class="card"><h3>Compran materiales</h3><ul>
+      <li>Empresas papeleras de Mendoza</li>
+      <li>Plastiqueras de San Luis</li>
+      <li>Empresas que funden plástico duro</li>
+    </ul></div>
+    <div class="card"><h3>El circuito</h3><p style="color:var(--body);font-size:14px;">Los materiales recuperables vuelven a una cadena productiva. El objetivo es reducir el enterramiento de materiales aprovechables.</p></div>
+  </div>
+</section>
+
+<section id="analisis">
+  <h2 class="sectiontitle"><span class="navnum">07</span>Análisis crítico</h2>
+  <div class="grid3">
+    <div class="card"><h3 style="color:var(--green)">Fortalezas</h3><ul>
+      <li>Recuperación con destino comercial concreto</li>
+      <li>Control ambiental</li>
+      <li>Trazabilidad y certificación</li>
+    </ul></div>
+    <div class="card"><h3 style="color:var(--amber)">Puntos de mejora</h3><ul>
+      <li>Evaluar alternativas para restos de poda</li>
+      <li>Mejorar la información pública</li>
+      <li>Documentar un plano oficial para futuras visitas</li>
+    </ul></div>
+    <div class="card"><h3>Importancia</h3><p style="color:var(--body);font-size:14px;">Evita la disposición irregular de residuos industriales y sostiene una cadena de recuperación que genera valor económico regional.</p></div>
+  </div>
+</section>
+
+<section id="conclusion">
+  <h2 class="sectiontitle"><span class="navnum">08</span>Conclusión y propuestas</h2>
+  <div class="card"><h3>¿Por qué es importante DIPASAN Burying?</h3><p style="color:var(--body);font-size:14.5px;">Actúa como intermediario entre las industrias generadoras de residuos y su disposición final, recuperando materiales con valor y evitando que productos fuera de especificación se comercialicen irregularmente.</p></div>
+  <div class="card"><h3>¿Qué aprendimos de la visita?</h3><p style="color:var(--body);font-size:14.5px;">La gestión de residuos industriales combina tratamientos diferentes según el material: térmico para el aceite, mecánico para la destrucción y centrifugado para separar plástico. El control ambiental es una parte central de la operación.</p></div>
+  <div class="card"><h3>Propuestas de mejora</h3><ul>
+    <li>Incorporar compostaje para restos vegetales de poda</li>
+    <li>Desarrollar un sitio web o canal público de comunicación</li>
+    <li>Documentar un plano oficial de planta</li>
+  </ul></div>
+</section>
+
+<section id="ubicacion">
+  <h2 class="sectiontitle"><span class="navnum">09</span>Ubicación y enlaces</h2>
+  <p class="lede">Estos enlaces permiten consultar la ubicación y realizar una búsqueda de información pública.</p>
+  <div class="linklist">
+    <a href="https://www.google.com/maps/search/?api=1&query=Dipasan+Burying+San+Luis+Argentina" target="_blank" rel="noopener"><span>📍 Ver ubicación en Google Maps</span><span class="arrow">abrir →</span></a>
+    <a href="https://www.google.com/search?q=DIPASAN+Burying+San+Luis" target="_blank" rel="noopener"><span>🔎 Buscar información pública</span><span class="arrow">abrir →</span></a>
+  </div>
+  <p class="pending" style="margin-top:16px;">La dirección exacta y datos de contacto deben verificarse con fuentes oficiales.</p>
+</section>
+
+</main>
+
+<footer>
+  <p class="warn">Fuentes: fotografías tomadas durante la visita y transcripción de la explicación del personal de la empresa.</p>
+  <p>DIPASAN Burying · Informe técnico de visita industrial · EOI Año 5</p>
+</footer>
+
+<script>
+const stops = [
+  {t:"Entrada, recepción y clasificación",f:[
+    ["Función","Recepción de camiones con residuos industriales líquidos y sólidos."],
+    ["Proceso","Los camiones ingresan, son controlados y los residuos se clasifican por tipo antes de derivarse a cada sector."],
+    ["Materiales","Tambores, bolsones y tarimas: aceites, plásticos, cartón, vidrio, aluminio y chatarra."],
+    ["Seguridad","E.P.P. obligatorio: casco, guantes, protección auditiva, máscara, botas y protección visual."]
+  ],q:"La cantidad de camiones que ingresan por día fluctúa según la carga recibida."},
+  {t:"Sector papel misionero",f:[
+    ["Función","Acopio y gestión de bobinas de papel de origen misionero."],
+    ["Relación","El material se comercializa con una empresa de Mendoza que fabrica bolsas de papel para azúcar."],
+    ["Observación","El material sale de San Luis hacia Mendoza para continuar su procesamiento."]
+  ],q:"El cartón sale de la provincia porque el material se procesa fuera de San Luis."},
+  {t:"Sector destrucción",f:[
+    ["Función","Destrucción controlada y certificada de productos fuera de especificación para proteger la marca del cliente."],
+    ["Proceso","Los productos ingresan a una trituradora con dientes internos que reduce el material."],
+    ["Control","Un auditor de la empresa cliente verifica la destrucción antes de autorizar el pago."],
+    ["Seguridad","Se observaron señalización y elementos de seguridad en el sector."]
+  ],q:"La destrucción busca que el producto quede irreconocible y no pueda volver al mercado."},
+  {t:"Sector destilador",f:[
+    ["Función","Recuperación de aceite contenido en productos alimenticios, principalmente mayonesa."],
+    ["Proceso","El producto se coloca en calderas de fuego directo y el calentamiento permite separar el aceite."],
+    ["Destino","El aceite recuperado puede tener usos industriales; el residuo seco se destina a disposición controlada."]
+  ],q:"Se realiza una separación térmica para recuperar el aceite contenido en la mayonesa."},
+  {t:"Prensas y enfardado",f:[
+    ["Función","Compactación y enfardado de cartón y refiles de bobinas de plástico."],
+    ["Maquinaria","La planta cuenta con prensas industriales para compactar los materiales."],
+    ["Destino","El material enfardado se comercializa con empresas que lo utilizan como materia prima."]
+  ],q:"Los refiles de las bobinas se enfardan para facilitar su almacenamiento y comercialización."},
+  {t:"Centrífuga industrial",f:[
+    ["Función","Separación del plástico de la pasta contenida en productos como pasta dental."],
+    ["Proceso","El material triturado se mezcla con agua y se introduce en la centrífuga; el giro permite separar los componentes."],
+    ["Destino","El plástico recuperado se enfarda y se comercializa para nuevos productos."]
+  ],q:"El centrifugado permite separar el envase plástico de la pasta y recuperar el material."},
+  {t:"Cisternas",f:[
+    ["Función","Acopio y traslado de líquidos industriales recuperados en distintos procesos."],
+    ["Uso adicional","También pueden utilizarse en tareas de limpieza de bombas y canaletas industriales."],
+    ["Circuito","Los líquidos se trasladan posteriormente al sistema de tratamiento o disposición correspondiente."]
+  ],q:"Las cisternas forman parte del circuito de gestión de líquidos industriales."},
+  {t:"Piletas de evaporación",f:[
+    ["Función","Disposición controlada de determinados residuos líquidos industriales mediante evaporación."],
+    ["Proceso","El líquido permanece en las piletas hasta que se produce el secado."],
+    ["Control","Se realiza seguimiento del proceso y, según lo explicado durante la visita, las áreas secas pueden recuperarse mediante plantación."]
+  ],q:"Cuando el material se seca, se controla el área y puede comenzar una etapa de recuperación del terreno."},
+  {t:"Freatímetros y control ambiental",f:[
+    ["Función","Monitoreo de la napa freática y posibles lixiviados."],
+    ["Proceso","Se realizan perforaciones y toma de muestras periódicas por parte de personal ambiental."],
+    ["Estudio","Durante la visita se explicó que se realizó un estudio hidrogeológico del predio."]
+  ],q:"Los freatímetros permiten controlar las condiciones del agua subterránea y detectar posibles cambios."},
+  {t:"Organización interna del material",f:[
+    ["Vidrio","Se muele antes de almacenarlo en tambores."],
+    ["Aluminio y chatarra","Se almacenan separados para facilitar su gestión y valorización."],
+    ["Poda","Se corta y chipea; durante la visita se explicó que actualmente se destina a disposición controlada."]
+  ],q:"El material se mantiene sectorizado según su tipo para facilitar su almacenamiento y tratamiento."}
+];
+
+const tourNav=document.getElementById('tourNav');
+const tourPanel=document.getElementById('tourPanel');
+
+function renderStop(i){
+  const s=stops[i];
+  [...tourNav.children].forEach((b,idx)=>b.classList.toggle('active',idx===i));
+  tourPanel.innerHTML=`
+    <h3>${s.t}</h3>
+    <div class="factgrid">
+      ${s.f.map(([k,v])=>`<div class="factlabel">${k}</div><div class="factval">${v}</div>`).join('')}
+    </div>
+    <div class="quote">"${s.q}"</div>`;
+}
+
+stops.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span>${s.t}</span>`;
+  b.onclick=()=>renderStop(i);
+  tourNav.appendChild(b);
+});
+renderStop(0);
+
+function renderFlow(id,steps){
+  document.getElementById(id).innerHTML=steps.map((s,i)=>
+    `<div class="step">${s}</div>${i<steps.length-1?'<span class="arrow">→</span>':''}`
+  ).join('');
+}
+renderFlow('flow0',["Industria generadora","Transporte","Recepción y clasificación","Destrucción / tratamiento","Separación","Recuperación","Enfardado","Venta o reutilización"]);
+renderFlow('flow1',["Ingreso (mayonesa)","Calentamiento","Separación térmica","Aceite recuperado","Residuo seco → disposición"]);
+renderFlow('flow2',["Producto fuera de especificación","Trituración","Material irreconocible","Verificación","Certificación de destrucción"]);
+renderFlow('flow3',["Trituración del envase","Centrifugado con agua","Separación pasta / plástico","Lavado","Enfardado","Comercialización"]);
+renderFlow('flow4',["Acopio de bobinas y refiles","Prensado","Enfardado","Venta a empresa papelera"]);
+
+const links=[...document.querySelectorAll('#topnav a')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href')));
+window.addEventListener('scroll',()=>{
+  let idx=secs.findIndex(s=>{
+    const r=s.getBoundingClientRect();
+    return r.top<=120&&r.bottom>120;
+  });
+  links.forEach((l,i)=>l.classList.toggle('active',i===idx));
+},{passive:true});
+</script>
+</body>
+</html>
